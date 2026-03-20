@@ -1,0 +1,683 @@
+/* ══════════════════════════════════════
+   HOME PAGE — Full Module CSS
+   Includes hero + mission + edge + cta
+   ══════════════════════════════════════ */
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: #000000;
+  overflow: hidden;
+}
+
+.grainOverlay {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: noise-anim 0.3s steps(1) infinite;
+}
+
+@keyframes noise-anim {
+  0%   { transform: translate(0,0) }
+  20%  { transform: translate(-5%,-5%) }
+  40%  { transform: translate(-10%,5%) }
+  60%  { transform: translate(5%,-10%) }
+  80%  { transform: translate(10%,5%) }
+  100% { transform: translate(0,0) }
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.heroBgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(5,7,12,0.55) 0%, rgba(5,7,12,0.15) 60%);
+  z-index: 2;
+}
+
+.heroGrid {
+  position: absolute; inset: 0;
+  z-index: 3;
+  background-image:
+    linear-gradient(rgba(13,110,253,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,110,253,0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.heroContent {
+  position: relative; z-index: 10;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding: 180px 0 80px 0;
+  width: 100%;
+}
+
+.heroLeft { display: flex; flex-direction: column; gap: 0; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--f-mono); font-size: 0.65rem; letter-spacing: 0.15em;
+  color: #ffffff; background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: var(--r-full);
+  padding: 6px 14px; width: fit-content; margin-bottom: 28px;
+  animation: riseIn 0.7s ease both;
+  font-style: normal;
+}
+
+.heroH1 {
+  font-family: var(--f-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 800;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 28px;
+  animation: riseIn 0.7s 0.1s ease both;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+.heroH1 span {
+  font-style: italic;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa 60%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.heroSub {
+  font-size: 1rem; color: #ffffff; max-width: 520px;
+  line-height: 1.8;
+  margin-bottom: 36px; font-weight: 400;
+  animation: riseIn 0.7s 0.2s ease both;
+}
+
+.heroActions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Terminal panel */
+.heroRight { position: relative; z-index: 2; padding-left: 40px; }
+
+.terminalContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-height: 400px;
+  justify-content: center;
+  background: none;
+  border: none;
+}
+
+.terminalLine {
+  position: absolute;
+  left: -20px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: rgba(13, 110, 253, 0.2);
+}
+
+.dataStream {
+  position: absolute;
+  top: 0; left: 0; width: 3px; height: 30px;
+  background: #007BFF;
+  box-shadow: 0 0 10px #007BFF;
+  border-radius: var(--r-full);
+  transform: translateX(-1px);
+  animation: stream-down 3s linear infinite;
+}
+
+@keyframes stream-down {
+  0%   { top: -10%; opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+.terminalRow { display: flex; align-items: center; gap: 20px; position: relative; }
+
+.terminalIcon {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 42px; height: 42px;
+  border-radius: var(--r-md);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.terminalBody { display: flex; flex-direction: column; gap: 4px; }
+
+.terminalNum {
+  font-family: var(--f-mono, 'JetBrains Mono', monospace);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: #00FFFF;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(0,255,255,0.4), 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.terminalLabel {
+  font-size: 0.75rem;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.terminalStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--f-mono);
+  font-size: 0.62rem;
+  color: #4ade80;
+  margin-top: 6px;
+  text-shadow: 0 0 8px rgba(74,222,128,0.6), 0 2px 4px rgba(0,0,0,0.8);
+  width: fit-content;
+}
+
+.liveDot {
+  width: 7px; height: 7px;
+  background: #00FF00;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: live-pulse 3s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 4px #00FF00, 0 0 10px rgba(0,255,0,0.4); opacity: 1; }
+  50%       { box-shadow: 0 0 12px #00FF00, 0 0 24px rgba(0,255,0,0.6); opacity: 0.7; }
+}
+
+/* ══════════════════════════════════════
+   OUR MISSION SECTION
+   ══════════════════════════════════════ */
+.whoSection {
+  position: relative;
+  padding: 140px 0;
+  overflow: hidden;
+}
+
+.missionWatermark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  font-family: var(--f-display);
+  font-size: 13rem;
+  font-weight: 900;
+  color: rgba(13, 110, 253, 0.04);
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+}
+
+.whoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── LEFT TEXT ── */
+.whoLeft {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Eyebrow row */
+.missionEyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.missionEyebrowDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  flex-shrink: 0;
+  animation: dotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(13,110,253,0.45); }
+  50%       { box-shadow: 0 0 0 8px rgba(13,110,253,0); }
+}
+
+.missionEyebrow {
+  font-family: var(--f-mono, monospace);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  font-style: normal;
+}
+
+/* Headline clip reveal */
+.missionHeadlineWrap {
+  margin-bottom: 24px;
+}
+
+.missionLineClip {
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.missionHeadlineLine {
+  display: block;
+  font-family: var(--f-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  color: var(--c-ink);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* Accent rule */
+.missionRule {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--c-primary), rgba(6,182,212,0.6), transparent);
+  border-radius: 99px;
+  transform-origin: left;
+  margin-bottom: 28px;
+}
+
+/* Body */
+.whoDesc {
+  font-size: 1rem;
+  color: var(--c-muted);
+  line-height: 1.82;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+
+/* Checklist */
+.whoList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.missionItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+.checkIconWrap {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.checkSvg {
+  width: 100%;
+  height: 100%;
+}
+
+/* CTA button */
+.missionCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  background: var(--c-primary);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: var(--r-full, 999px);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.missionCta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.missionCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(13,110,253,0.35);
+}
+
+.missionCta:hover::before { opacity: 1; }
+
+.missionCtaArrow {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+
+.missionCta:hover .missionCtaArrow {
+  transform: translateX(4px);
+}
+
+/* ── RIGHT IMAGE ── */
+.whoRight {
+  position: relative;
+}
+
+.whoImageCard {
+  position: relative;
+  border-radius: 24px;
+  overflow: visible;
+}
+
+.whoImageClip {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.12),
+    0 0 0 1px rgba(255,255,255,0.5);
+}
+
+.missionImg {
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  will-change: transform;
+}
+
+.whoImageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(10,12,20,0.55) 100%);
+  pointer-events: none;
+}
+
+/* Floating stat badges */
+.missionBadgesWrap {
+  position: absolute;
+  left: -52px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10;
+}
+
+.missionStatBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  width: 108px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  cursor: default;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.missionStatBadge:hover {
+  border-color: var(--c-primary);
+  box-shadow: 0 12px 40px rgba(13,110,253,0.15);
+}
+
+.missionStatIcon { font-size: 1.2rem; line-height: 1; }
+
+.missionStatValue {
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--c-ink);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.missionStatLabel {
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--c-muted);
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* Verified corner tag */
+.missionCornerTag {
+  position: absolute;
+  bottom: 20px;
+  right: -16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full, 999px);
+  padding: 8px 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.missionCornerDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+  animation: greenPulse 2s ease-in-out infinite;
+}
+
+@keyframes greenPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+  50%       { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+}
+
+/* Decorative spinning rings */
+.missionRing1,
+.missionRing2 {
+  position: absolute;
+  border-radius: 50%;
+  border-style: solid;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.missionRing1 {
+  width: 300px; height: 300px;
+  top: -60px; right: -60px;
+  border-width: 1px;
+  border-color: rgba(13, 110, 253, 0.1);
+  animation: slowSpin 30s linear infinite;
+}
+
+.missionRing2 {
+  width: 180px; height: 180px;
+  top: -20px; right: -20px;
+  border-width: 1px;
+  border-color: rgba(13, 110, 253, 0.06);
+  animation: slowSpin 20s linear infinite reverse;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ══════════════════════════════════════
+   INSTITUTIONAL EDGE
+   ══════════════════════════════════════ */
+.edgeSection {
+  padding: 120px 0;
+  background: var(--c-white);
+  position: relative;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.edgeHeader {
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.edgeDivider {
+  height: 4px;
+  background: var(--c-primary);
+  border-radius: var(--r-full);
+  margin-top: 20px;
+  box-shadow: 0 0 15px rgba(13,110,253,0.4);
+}
+
+.edgeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 56px;
+}
+
+.edgeCard {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(13,110,253,0.1);
+  border-radius: 20px;
+  padding: 40px;
+  transition: all var(--dur-mid) var(--ease);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.edgeCard:hover {
+  background: #fff;
+  border-color: var(--c-primary);
+  box-shadow: 0 20px 50px rgba(13,110,253,0.1);
+}
+
+.edgeCardIcon {
+  width: 64px; height: 64px;
+  background: var(--c-primary-ghost);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+}
+
+.edgeCard h3 { font-size: 1.25rem; font-weight: 700; color: var(--c-ink); margin-bottom: 16px; }
+.edgeCard p  { font-size: 0.95rem; color: var(--c-slate); line-height: 1.7; }
+
+.edgeAction { display: flex; justify-content: center; }
+
+/* ══════════════════════════════════════
+   CTA BANNER
+   ══════════════════════════════════════ */
+.ctaBanner {
+  position: relative;
+  background: var(--c-black);
+  padding: 96px 0;
+  overflow: hidden;
+}
+
+.ctaBannerContent {
+  position: relative; z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.ctaBannerText h2 {
+  font-family: var(--f-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  color: white;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.ctaBannerText p {
+  color: #ffffff;
+  font-size: 0.95rem;
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+.ctaBannerActions {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════ */
+@media (max-width: 1100px) {
+  .heroContent       { grid-template-columns: 1fr; padding-top: 120px; }
+  .heroRight         { display: none; }
+  .whoGrid           { grid-template-columns: 1fr; gap: 56px; }
+  .whoImageClip      { aspect-ratio: 16/9; }
+  .missionBadgesWrap { left: auto; right: -16px; top: auto; bottom: 120px; transform: none; }
+  .missionWatermark  { font-size: 8rem; }
+  .edgeGrid          { grid-template-columns: 1fr; gap: 24px; }
+  .edgeCard          { padding: 32px; }
+  .ctaBannerContent  { flex-direction: column; }
+}
+
+@media (max-width: 640px) {
+  .whoSection        { padding: 80px 0; }
+  .missionBadgesWrap { display: none; }
+  .missionCornerTag  { right: 12px; }
+  .missionWatermark  { display: none; }
+  .missionHeadlineLine { font-size: 1.8rem; }
+}

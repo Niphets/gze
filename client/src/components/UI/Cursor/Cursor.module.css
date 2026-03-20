@@ -1,0 +1,33 @@
+.dot {
+  position: fixed;
+  top: -4px; left: -4px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--c-primary);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  will-change: transform;
+  transition: width 0.2s, height 0.2s, background 0.2s, top 0.2s, left 0.2s;
+}
+.ring {
+  position: fixed;
+  top: -18px; left: -18px;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(13,110,253,0.5);
+  pointer-events: none;
+  z-index: calc(var(--z-cursor) - 1);
+  will-change: transform;
+  transition: width 0.25s, height 0.25s, border-color 0.25s, top 0.25s, left 0.25s;
+}
+.dot.hovered {
+  width: 12px; height: 12px;
+  top: -6px; left: -6px;
+  background: var(--c-primary-dark);
+}
+.ring.hovered {
+  width: 56px; height: 56px;
+  top: -28px; left: -28px;
+  border-color: rgba(13,110,253,0.3);
+}
+@media (max-width: 768px) { .dot, .ring { display: none !important; } }

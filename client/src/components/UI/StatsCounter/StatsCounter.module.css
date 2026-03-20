@@ -1,0 +1,35 @@
+.section { background: var(--c-black); padding: 80px 0; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+.inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+.item {
+  padding: 40px 32px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  transition: background var(--dur-mid) var(--ease);
+}
+.item:hover { background: rgba(255,255,255,0.03); }
+.item:last-child { border-right: none; }
+.value {
+  font-family: var(--f-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 700;
+  color: var(--c-white);
+  line-height: 1;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.suffix { font-size: 0.6em; color: var(--c-primary); font-weight: 600; }
+.label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+.desc { font-size: 0.78rem; color: #ffffff; line-height: 1.5; }
+@media (max-width: 768px) {
+  .inner { grid-template-columns: repeat(2, 1fr); }
+  .item { border-right: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .item:nth-child(even) { border-right: none; }
+  .item:nth-child(n+3) { border-bottom: none; }
+}
+@media (max-width: 480px) { .inner { grid-template-columns: 1fr; } .item { border-right: none; } }

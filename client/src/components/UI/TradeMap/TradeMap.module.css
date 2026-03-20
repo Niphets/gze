@@ -1,0 +1,41 @@
+.wrap { position: relative; width: 100%; background: var(--c-light); border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--c-border); }
+.svg { width: 100%; height: auto; display: block; min-height: 280px; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
+.label {
+  position: absolute;
+  transform: translate(-50%, -130%);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  padding: 8px 12px;
+  pointer-events: all;
+  transition: all var(--dur-mid) var(--ease);
+  opacity: 0.75;
+  box-shadow: var(--sh-sm);
+  white-space: nowrap;
+}
+.label:hover, .labelActive {
+  opacity: 1 !important;
+  border-color: var(--c-primary);
+  box-shadow: var(--sh-blue);
+  z-index: 2;
+}
+.labelDot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); margin-top: 4px; flex-shrink: 0; }
+.labelText { display: flex; flex-direction: column; gap: 2px; }
+.labelName { font-size: 0.75rem; font-weight: 700; color: var(--c-ink); }
+.labelDesc { font-size: 0.65rem; color: var(--c-muted); }
+.origin {
+  position: absolute;
+  bottom: 16px; right: 16px;
+  font-size: 0.68rem;
+  font-family: var(--f-mono);
+  color: var(--c-primary);
+  background: var(--c-primary-pale);
+  padding: 5px 10px;
+  border-radius: var(--r-full);
+  font-weight: 500;
+}
+@media (max-width: 640px) { .label { display: none; } }

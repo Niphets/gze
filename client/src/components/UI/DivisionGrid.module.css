@@ -1,0 +1,86 @@
+.divGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* ── Glassmorphism Card ── */
+.divCard {
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 36px 28px;
+  border-top: 3px solid var(--acc, var(--c-primary));
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Subtle inner noise texture for depth */
+.divCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Deep shadow on hover (scale is handled by Framer Motion) */
+.divCard:hover {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.14);
+}
+
+.divCardIcon {
+  width: 56px;
+  height: 56px;
+  background: rgba(var(--acc-rgb, 13,110,253), 0.08);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.divCardTitle {
+  font-family: var(--f-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  margin-bottom: 12px;
+  line-height: 1.25;
+}
+
+.divCardDesc {
+  font-size: 0.88rem;
+  color: #000000;
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+.divCardArrow {
+  font-size: 1.1rem;
+  color: var(--acc, var(--c-primary));
+  transition: transform 0.25s ease;
+  display: inline-block;
+}
+
+.divCard:hover .divCardArrow {
+  transform: translateX(6px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .divGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .divGrid {
+    grid-template-columns: 1fr;
+  }
+}

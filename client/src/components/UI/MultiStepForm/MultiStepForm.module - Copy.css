@@ -1,0 +1,63 @@
+.wrap { background: var(--c-white); border: 1px solid var(--c-border); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--sh-md); }
+.progress { height: 3px; background: var(--c-border); }
+.progressBar { height: 100%; background: var(--c-primary); transition: width 0.5s var(--ease); }
+.steps { display: flex; gap: 32px; padding: 24px 32px 0; }
+.stepDot { display: flex; align-items: center; gap: 10px; opacity: 0.4; transition: opacity var(--dur-mid); }
+.stepDotActive { opacity: 1; }
+.stepDot span { width: 26px; height: 26px; border-radius: 50%; background: var(--c-border); color: var(--c-muted); display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; transition: all var(--dur-mid); }
+.stepDotActive span { background: var(--c-primary); color: white; }
+.stepLabel { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
+.stepDotActive .stepLabel { color: var(--c-ink); }
+
+.stepPane { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+.stepTitle { font-family: var(--f-display); font-size: 1.7rem; font-weight: 500; color: var(--c-ink); }
+.stepSub { font-size: 0.875rem; color: var(--c-muted); }
+.stepSub strong { color: var(--c-primary); }
+
+.interestGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.interestCard {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--c-light); border: 1.5px solid var(--c-border);
+  border-radius: var(--r-md); padding: 16px; text-align: left;
+  cursor: none; transition: all var(--dur-mid) var(--ease);
+  position: relative;
+}
+.interestCard:hover { border-color: var(--c-primary); background: var(--c-primary-ghost); }
+.interestCardActive { border-color: var(--c-primary) !important; background: var(--c-primary-ghost) !important; }
+.interestIcon { font-size: 1.6rem; flex-shrink: 0; }
+.interestLabel { font-size: 0.82rem; font-weight: 600; color: var(--c-ink); }
+.interestCheck { position: absolute; top: 10px; right: 10px; width: 20px; height: 20px; background: var(--c-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 900; }
+
+.volumeRow { display: flex; flex-direction: column; gap: 10px; }
+.volumeOptions { display: flex; gap: 8px; flex-wrap: wrap; }
+.volumeBtn { padding: 8px 16px; border: 1.5px solid var(--c-border); border-radius: var(--r-full); font-family: var(--f-body); font-size: 0.78rem; font-weight: 500; background: white; color: var(--c-slate); cursor: none; transition: all var(--dur-fast); }
+.volumeBtn:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.volumeBtnActive { background: var(--c-primary); border-color: var(--c-primary); color: white; }
+
+.backBtn { align-self: flex-start; background: none; border: none; font-size: 0.78rem; font-weight: 600; color: var(--c-muted); letter-spacing: 0.05em; cursor: none; transition: color var(--dur-fast); padding: 0; }
+.backBtn:hover { color: var(--c-ink); }
+
+.fieldRow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fieldGroup { display: flex; flex-direction: column; gap: 6px; }
+.fieldLabel { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-slate); }
+.fieldGroup input, .fieldGroup textarea {
+  font-family: var(--f-body); font-size: 0.875rem; color: var(--c-ink);
+  background: var(--c-light); border: 1.5px solid var(--c-border);
+  border-radius: var(--r-sm); padding: 11px 14px; outline: none; width: 100%;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.fieldGroup input:focus, .fieldGroup textarea:focus { border-color: var(--c-primary); background: white; box-shadow: 0 0 0 3px rgba(13,110,253,0.1); }
+.fieldGroup textarea { resize: vertical; min-height: 100px; }
+.fieldError { border-color: #ef4444 !important; }
+.errMsg { font-size: 0.7rem; color: #ef4444; font-weight: 500; }
+
+.disabled { opacity: 0.5; pointer-events: none; }
+.spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.success { padding: 60px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.successIcon { width: 64px; height: 64px; background: #dcfce7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #16a34a; font-weight: 900; }
+.success h3 { font-family: var(--f-display); font-size: 1.8rem; color: var(--c-ink); }
+.success p { font-size: 0.9rem; color: var(--c-muted); max-width: 400px; line-height: 1.7; }
+
+@media (max-width: 640px) { .interestGrid { grid-template-columns: 1fr; } .fieldRow { grid-template-columns: 1fr; } .stepPane { padding: 20px; } }

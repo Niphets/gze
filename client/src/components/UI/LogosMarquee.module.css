@@ -1,0 +1,73 @@
+.marqueeContainer {
+  width: 100%;
+  overflow: hidden;
+  background: var(--c-white);
+  border-top: 1px solid var(--c-border);
+  border-bottom: 1px solid var(--c-border);
+  padding: 24px 0;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marqueeContainer::before,
+.marqueeContainer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marqueeContainer::before {
+  left: 0;
+  background: linear-gradient(to right, var(--c-white), transparent);
+}
+
+.marqueeContainer::after {
+  right: 0;
+  background: linear-gradient(to left, var(--c-white), transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  animation: scroll 30s linear infinite;
+}
+
+.logoItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 48px;
+  color: var(--c-muted);
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: all var(--dur-mid) var(--ease);
+  cursor: pointer;
+}
+
+.logoItem:hover {
+  filter: grayscale(0);
+  opacity: 1;
+  color: var(--c-primary);
+  transform: scale(1.05);
+}
+
+.logoLabel {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.33%);
+  }
+}

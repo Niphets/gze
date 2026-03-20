@@ -1,0 +1,322 @@
+/* ══════════════════════════════════════
+   CONTACT – MODULE CSS
+   Modern, premium, world-class UI
+   ══════════════════════════════════════ */
+
+/* ── CONTACT GRID ── */
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ── INFO PANEL ── */
+.infoPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.infoTitle {
+  font-family: var(--f-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.infoCopy {
+  font-size: 0.875rem;
+  color: var(--c-muted);
+  line-height: 1.78;
+}
+
+/* ── INFO BLOCKS ── */
+.infoBlocks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.infoBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  transition: all var(--dur-mid) var(--ease);
+}
+
+.infoBlock:hover {
+  border-color: var(--c-primary);
+  box-shadow: var(--sh-sm);
+  transform: translateX(4px);
+}
+
+.infoIcon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.infoLabel {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 5px;
+}
+
+.infoValue {
+  font-size: 0.875rem;
+  color: var(--c-ink);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.infoValue a {
+  color: var(--c-primary);
+  transition: opacity var(--dur-fast);
+}
+
+.infoValue a:hover {
+  opacity: 0.75;
+}
+
+/* ── CORRIDORS ── */
+.corridors {
+  background: var(--c-primary-ghost);
+  border-radius: var(--r-md);
+  padding: 18px 20px;
+}
+
+.corridorsLabel {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #000000;
+  margin-bottom: 12px;
+}
+
+.corridorTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.corridorTag {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  padding: 5px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--c-ink);
+  transition: all 0.2s ease;
+}
+
+.corridorTag:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+}
+
+/* ── LICENSE PILLS ── */
+.licensePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.licensePill {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  padding: 4px 12px;
+  border: 1px solid rgba(13, 110, 253, 0.3);
+  color: var(--c-primary);
+  border-radius: var(--r-full);
+  background: var(--c-primary-ghost);
+  transition: all 0.2s ease;
+}
+
+.licensePill:hover {
+  background: var(--c-primary);
+  color: #fff;
+}
+
+/* ══════════════════════════════════════
+   REAL GOOGLE MAP – MODERN DESIGN
+   ══════════════════════════════════════ */
+.mapWrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.07),
+    0 20px 60px -10px rgba(13, 110, 253, 0.12);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  background: var(--c-white);
+}
+
+.mapWrapper:hover {
+  box-shadow:
+    0 8px 16px -2px rgba(0, 0, 0, 0.1),
+    0 30px 80px -10px rgba(13, 110, 253, 0.2);
+  transform: translateY(-3px);
+}
+
+/* Header bar above the map */
+.mapHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--c-white);
+  border-bottom: 1px solid var(--c-border);
+}
+
+/* Live green pulse dot */
+.mapPulse {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+
+.mapPulse::before,
+.mapPulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.mapPulse::after {
+  background: transparent;
+  border: 2px solid #22c55e;
+  animation: mapPing 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes mapPing {
+  0%   { transform: scale(1); opacity: 1; }
+  75%, 100% { transform: scale(2.5); opacity: 0; }
+}
+
+.mapLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  flex: 1;
+  letter-spacing: 0.01em;
+}
+
+.mapExternalLink {
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--c-primary);
+  text-decoration: none;
+  padding: 5px 12px;
+  border: 1px solid rgba(13, 110, 253, 0.3);
+  border-radius: var(--r-full);
+  background: var(--c-primary-ghost);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mapExternalLink:hover {
+  background: var(--c-primary);
+  color: #fff;
+  border-color: var(--c-primary);
+}
+
+/* The iframe container – 16:9-ish tall */
+.mapFrame {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+}
+
+.mapFrame iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  /* subtle desaturation blend — looks premium */
+  filter: saturate(0.85) contrast(1.02);
+  transition: filter 0.4s ease;
+}
+
+.mapWrapper:hover .mapFrame iframe {
+  filter: saturate(1) contrast(1);
+}
+
+/* ── WHY GRID ── */
+.whyGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.whyCard {
+  background: var(--c-white);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  transition: all var(--dur-mid) var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Accent line on hover */
+.whyCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--c-primary), #60a5fa);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  transform-origin: left;
+}
+
+.whyCard:hover::before {
+  transform: scaleX(1);
+}
+
+.whyCard:hover {
+  border-color: var(--c-primary);
+  box-shadow: var(--sh-blue);
+  transform: translateY(-5px);
+}
+
+.whyIcon  { font-size: 1.75rem; margin-bottom: 14px; }
+.whyTitle { font-size: 0.88rem; font-weight: 700; color: var(--c-ink); margin-bottom: 8px; }
+.whyDesc  { font-size: 0.8rem; color: #000000; line-height: 1.68; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .contactGrid { grid-template-columns: 1fr; gap: 48px; }
+  .whyGrid     { grid-template-columns: repeat(2, 1fr); }
+  .mapFrame    { height: 300px; }
+}
+
+@media (max-width: 640px) {
+  .whyGrid     { grid-template-columns: 1fr; }
+  .mapFrame    { height: 240px; }
+  .mapHeader   { padding: 10px 14px; }
+}
